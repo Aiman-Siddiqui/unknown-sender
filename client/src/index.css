@@ -1,0 +1,8 @@
+@import "tailwindcss";
+@import "@fontsource/bodoni-moda/400.css";
+
+@theme {
+  --font-display: "Bodoni Moda", serif;
+  --color-ivory: #f3e5ce;
+  --color-gold: #d4a65a;
+}
