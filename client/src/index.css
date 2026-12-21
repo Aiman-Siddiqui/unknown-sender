@@ -5,4 +5,24 @@
   --font-display: "Bodoni Moda", serif;
   --color-ivory: #f3e5ce;
   --color-gold: #d4a65a;
+
+  --animate-intro: intro 3s ease-in-out both;
+
+  @keyframes intro {
+    0% {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    20%,
+    80% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    100% {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+  }
 }
