@@ -2,19 +2,41 @@ import { useState, useEffect } from "react";
 import estateBackground from "./assets/estate-background.png";
 import Smartphone from "./components/Smartphone.jsx";
 import { ArrowRight } from "lucide-react";
+import introEstate from "./assets/intro-estate.png";
+import introBoathouse from "./assets/intro-boathouse.png";
+import introPhotograph from "./assets/intro-photograph.png";
 
 const introLines = [
-  "Five years ago...",
-  "Seven friends spent a weekend at the Sinclair Estate.",
-  "By Sunday morning, someone was dead.",
-  "Six gave their testimonies.",
-  "The seventh disappeared.",
-  "Tonight, someone remembers.",
+  {
+    text: "Five years ago...",
+    background: introEstate,
+  },
+  {
+    text: "Seven friends spent a weekend at the Sinclair Estate.",
+    background: introEstate,
+  },
+  {
+    text: "By Sunday morning, someone was dead.",
+    background: introBoathouse,
+  },
+  {
+    text: "Six gave their testimonies.",
+    background: introBoathouse,
+  },
+  {
+    text: "The seventh disappeared.",
+    background: introPhotograph,
+  },
+  {
+    text: "Tonight, someone remembers.",
+    background: introPhotograph,
+  },
 ];
 
 function App() {
   const [currentScreen, setCurrentScreen] = useState("home");
   const [currentLine, setCurrentLine] = useState(0);
+  const currentScene = introLines[currentLine];
   const gameTime = "23:47";
 
   function handleStartGame() {
@@ -45,17 +67,24 @@ function App() {
 
   if (currentScreen === "intro") {
     return (
-      <main className="relative flex flex-col gap-8 min-h-screen items-center justify-center bg-black">
+      <main className="relative flex min-h-screen flex-col items-center justify-center gap-8 overflow-hidden bg-black">
+        <div
+          key={currentScene.background}
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat
+  animate-scene motion-reduce:animate-none"
+          style={{ backgroundImage: `url(${currentScene.background})` }}
+        ></div>
+        <div className="absolute inset-0 bg-black/55"></div>
         <p
           key={currentLine}
-          className="animate-intro motion-reduce:animate-none px-6 text-center font-display text-4xl text-ivory"
+          className="relative z-10 animate-intro motion-reduce:animate-none px-6 text-center font-display text-4xl text-ivory"
         >
-          {introLines[currentLine]}
+          {currentScene.text}
         </p>
         <button
           onClick={handleSkipIntro}
           type="button"
-          className="absolute bottom-10 right-10 cursor-pointer text-sm
+          className="z-10 absolute bottom-10 right-10 cursor-pointer text-sm
   uppercase tracking-widest text-white/60 transition-colors
   duration-300 hover:text-gold"
         >
@@ -67,8 +96,10 @@ function App() {
 
   if (currentScreen === "game") {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-black">
-        <Smartphone gameTime={gameTime} isTilted={false} />
+      <main className="flex min-h-screen items-center justify-center overflow-hidden bg-black">
+        <div className="animate-game-enter motion-reduce:animate-none">
+          <Smartphone gameTime={gameTime} isTilted={false} isInteractive />
+        </div>
       </main>
     );
   }

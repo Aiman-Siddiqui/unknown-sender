@@ -7,6 +7,8 @@
   --color-gold: #d4a65a;
 
   --animate-intro: intro 3s ease-in-out both;
+  --animate-scene: scene 6s linear both;
+  --animate-game-enter: game-enter 1.5s ease-out 0.8s both;
 
   @keyframes intro {
     0% {
@@ -23,6 +25,38 @@
     100% {
       opacity: 0;
       transform: translateY(-8px);
+    }
+  }
+
+  @keyframes scene {
+    0% {
+      opacity: 0;
+      transform: scale(1);
+    }
+
+    10% {
+      opacity: 1;
+    }
+
+    90% {
+      opacity: 1;
+    }
+
+    100% {
+      opacity: 0;
+      transform: scale(1.08);
+    }
+  }
+
+  @keyframes game-enter {
+    0% {
+      opacity: 0;
+      transform: translateY(30px) scale(0.95);
+    }
+
+    100% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
     }
   }
 }
